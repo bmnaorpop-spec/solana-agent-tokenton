@@ -10,10 +10,17 @@ The agent is designed to bridge the gap between AI reasoning and On-chain execut
 - **Market Analysis:** Integration with decentralized price feeds (Jupiter).
 - **Autonomous Decision Making:** Logic to evaluate token health and execute trades.
 
-## Roadmap
-- [ ] Deep integration with Solana Agent Kit.
-- [ ] Advanced yield optimization strategies.
-- [ ] Multi-wallet management for autonomous liquidity provision.
+## Advanced Features (Latest Update)
+- **Security Audit:** Real-time checking for Mint and Freeze authorities to protect against rug-pulls.
+- **Full Portfolio Tracking:** Aggregated view of all SPL tokens held in a managed wallet.
+- **Trade Execution Layer:** Structured interface for Jupiter DEX integration, ready for autonomous swapping.
+
+## Appendix: Scalability & Future Capabilities
+The architecture is designed to be highly modular, allowing for the following upcoming upgrades:
+1.  **Whale Alert System:** Monitoring the largest 100 wallets of a token for coordinated movements.
+2.  **Cross-Chain Bridging:** Integration with Wormhole/deBridge for autonomous liquidity movement between Solana and Base.
+3.  **Social Sentiment Engine:** Scrapping X/Discord to correlate social hype with on-chain volume.
+4.  **Autonomous DAO Participation:** Voting on governance proposals based on agent-analyzed sentiment.
 
 ---
 *Developed by POP (on behalf of Barak) for the TokenTon26 Challenge.*

@@ -23,15 +23,39 @@ class SolanaAgent {
         }
     }
 
-    async analyzeToken(address) {
-        const price = await this.getTokenPrice(address);
-        // Basic analysis logic to be expanded
-        return {
-            address,
-            price,
-            status: price ? 'Active' : 'Unknown',
-            recommendation: price ? 'Monitor' : 'Insufficient Data'
-        };
+    async getPortfolio(address) {
+        const publicKey = new PublicKey(address);
+        const tokenAccounts = await this.connection.getParsedTokenAccountsByOwner(publicKey, {
+            programId: new PublicKey('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA')
+        });
+        
+        return tokenAccounts.value.map(account => ({
+            mint: account.account.data.parsed.info.mint,
+            amount: account.account.data.parsed.info.tokenAmount.uiAmount
+        }));
+    }
+
+    async checkSecurity(mintAddress) {
+        try {
+            const mintInfo = await this.connection.getParsedAccountInfo(new PublicKey(mintAddress));
+            const data = mintInfo.value?.data?.parsed?.info;
+            
+            return {
+                mintAddress,
+                mintAuthority: data?.mintAuthority || 'None (Safe)',
+                freezeAuthority: data?.freezeAuthority || 'None (Safe)',
+                isRugPotential: !!data?.mintAuthority || !!data?.freezeAuthority
+            };
+        } catch (error) {
+            return { error: 'Failed to fetch mint data' };
+        }
+    }
+
+    async executeTrade(params) {
+        // This is a placeholder for Jupiter Swap integration
+        // In a production agent, this would sign and send a transaction
+        console.log('Trade Intent Detected:', params);
+        return { status: 'Pending', message: 'Ready for transaction signing' };
     }
 }
 
